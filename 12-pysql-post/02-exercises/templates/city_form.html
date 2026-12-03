@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>City</title>
+</head>
+<body>
+    <form action="{{ '/edit/' ~ city_id if city_id else '/add' }}" method="post">
+        <label for="name">Name</label>
+        <input id="name" name="name" value="{{ name }}" maxlength="35" required>
+        <button type="submit">Save city</button>
+    </form>
+
+    {% if city_id %}
+    <form action="/delete/{{ city_id }}" method="post">
+        <button type="submit">Delete city</button>
+    </form>
+    {% endif %}
+
+    <a href="/">Home</a>
+</body>
+</html>
