@@ -6,5 +6,4 @@ __pycache__/
 # "*" isareti joker karekterdir. "wildcard" deseni deniyor. * isareti "buraya herhangi bir isim gelebilir"demektir. yani "adi ne olursa olsun .pyc ile biten dosyayi gorme" diyoruz.
 #README.md markdown demektir. Projeye iliskin bilgiler sunar.
 
-/11-pysql-flask/01-lesson/config_local.py
-/11-pysql-flask/02-exercises/config_local.py
+config_local.py
