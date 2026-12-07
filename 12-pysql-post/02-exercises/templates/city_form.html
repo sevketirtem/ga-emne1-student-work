@@ -5,9 +5,27 @@
     <title>City</title>
 </head>
 <body>
+    {% if city_id %}
+    <p>ID: {{ city_id }}</p>
+    {% endif %}
+
     <form action="{{ '/edit/' ~ city_id if city_id else '/add' }}" method="post">
-        <label for="name">Name</label>
-        <input id="name" name="name" value="{{ name }}" maxlength="35" required>
+        <p>
+            <label for="name">Name</label>
+            <input id="name" name="name" value="{{ name }}" maxlength="35" required>
+        </p>
+        <p>
+            <label for="country_code">Country code</label>
+            <input id="country_code" name="country_code" value="{{ country_code }}" maxlength="3" required>
+        </p>
+        <p>
+            <label for="district">District</label>
+            <input id="district" name="district" value="{{ district }}" maxlength="20">
+        </p>
+        <p>
+            <label for="population">Population</label>
+            <input id="population" name="population" type="number" min="0" value="{{ population }}" required>
+        </p>
         <button type="submit">Save city</button>
     </form>
 

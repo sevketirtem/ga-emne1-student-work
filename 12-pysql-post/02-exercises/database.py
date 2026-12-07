@@ -11,9 +11,9 @@ def get_cities(code):
             return cursor.fetchall()
 
 
-def insert_city(name):
+def insert_city(name, country_code, district, population):
     sql = "INSERT INTO city (Name, CountryCode, District, Population) VALUES (%s, %s, %s, %s)"
-    params = (name, "NOR", "Demo", 0)
+    params = (name, country_code, district, population)
     with mysql.connector.connect(**DB_CONFIG) as connection:
         with connection.cursor() as cursor:
             cursor.execute(sql, params)
@@ -21,14 +21,14 @@ def insert_city(name):
 
 
 def get_city(city_id):
-    sql = "SELECT ID, Name FROM city WHERE ID = %s"
+    sql = "SELECT ID, Name, CountryCode, District, Population FROM city WHERE ID = %s"
     with mysql.connector.connect(**DB_CONFIG) as connection:
         with connection.cursor() as cursor:
             cursor.execute(sql, (city_id,))
             row = cursor.fetchone()
     if row is None:
         return None
-    return City(row[0], row[1])
+    return City(row[0], row[1], row[2], row[3], row[4])
 
 
 def update_city(city_id, name):

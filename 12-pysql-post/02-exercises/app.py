@@ -41,13 +41,35 @@ def cities():
 @app.route("/add", methods=["GET", "POST"])
 def add_city():
     if request.method == "GET":
-        return render_template("city_form.html", name="", city_id=None)
+        return render_template(
+            "city_form.html",
+            name="",
+            country_code="NOR",
+            district="",
+            population=0,
+            city_id=None,
+        )
 
     name = request.form.get("name", "").strip()
+    country_code = request.form.get("country_code", "").strip().upper()
+    district = request.form.get("district", "").strip()
+    population_text = request.form.get("population", "").strip()
+
     if not name or len(name) > 35:
         return "City name must be 1 to 35 characters.", 400
+    if len(country_code) != 3 or not (country_code.isascii() and country_code.isalpha()):
+        return "Country code must be exactly 3 letters, for example NOR.", 400
+    if len(district) > 20:
+        return "District can be at most 20 characters.", 400
 
-    database.insert_city(name)
+    try:
+        population = int(population_text)
+    except ValueError:
+        return "Population must be a whole number.", 400
+    if population < 0:
+        return "Population cannot be negative.", 400
+
+    database.insert_city(name, country_code, district, population)
     return redirect("/cities", code=303)
 
 
@@ -57,7 +79,14 @@ def show_city(city_id):
     if city is None:
         return "City not found", 404
 
-    return render_template("city_form.html", name=city.name, city_id=city.id)
+    return render_template(
+        "city_form.html",
+        name=city.name,
+        country_code=city.country_code,
+        district=city.district,
+        population=city.population,
+        city_id=city.id,
+    )
 
 
 @app.route("/edit/<int:city_id>", methods=["POST"])
