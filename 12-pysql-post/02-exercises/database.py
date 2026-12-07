@@ -31,9 +31,9 @@ def get_city(city_id):
     return City(row[0], row[1], row[2], row[3], row[4])
 
 
-def update_city(city_id, name):
-    sql = "UPDATE city SET Name = %s WHERE ID = %s"
-    params = (name, city_id)
+def update_city(city_id, name, country_code, district, population):
+    sql = "UPDATE city SET Name = %s, CountryCode = %s, District = %s, Population = %s WHERE ID = %s"
+    params = (name, country_code, district, population, city_id)
     with mysql.connector.connect(**DB_CONFIG) as connection:
         with connection.cursor() as cursor:
             cursor.execute(sql, params)
