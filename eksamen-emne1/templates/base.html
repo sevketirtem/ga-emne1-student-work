@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}Dyrepensjonat{% endblock %}</title>
+    <style>
+        body { font-family: sans-serif; max-width: 900px; margin: 2em auto; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; }
+        th { background: #eee; color: #000; }
+        .error { color: #ff6b6b; }
+        .flash { color: #4caf50; }
+        label { display: block; margin-top: 0.8em; }
+    </style>
+</head>
+<body>
+    <h1>Dyrepensjonat</h1>
+    <nav>
+        <a href="{{ url_for('list_stays') }}">All stays</a> |
+        <a href="{{ url_for('add_stay') }}">Add stay</a>
+    </nav>
+    <hr>
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <ul class="flash">
+        {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</body>
+</html>

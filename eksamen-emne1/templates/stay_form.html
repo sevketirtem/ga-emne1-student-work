@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} - Dyrepensjonat{% endblock %}
+{% block content %}
+<h2>{{ title }}</h2>
+
+{% if errors %}
+<ul class="error">
+    {% for error in errors %}<li>{{ error }}</li>{% endfor %}
+</ul>
+{% endif %}
+
+<form method="post" action="{{ action }}">
+    <label>Pet
+        <select name="pet_id" required>
+            <option value="">-- choose pet --</option>
+            {% for pet in pets %}
+            <option value="{{ pet.pet_id }}" {% if values.pet_id == pet.pet_id|string %}selected{% endif %}>
+                {{ pet.name }} ({{ pet.owner_name }})
+            </option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label>Room
+        <select name="room_id" required>
+            <option value="">-- choose room --</option>
+            {% for room in rooms %}
+            <option value="{{ room.room_id }}" {% if values.room_id == room.room_id|string %}selected{% endif %}>
+                {{ room.room_number }} - {{ room.room_type }}
+            </option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label>Check-in
+        <input type="date" name="check_in" value="{{ values.check_in }}" required>
+    </label>
+
+    <label>Check-out
+        <input type="date" name="check_out" value="{{ values.check_out }}" required>
+    </label>
+
+    <p><button type="submit">Save stay</button></p>
+</form>
+{% endblock %}
