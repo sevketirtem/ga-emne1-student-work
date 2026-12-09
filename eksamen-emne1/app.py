@@ -6,6 +6,7 @@ from database import Database
 from validation import validate_stay
 
 app = Flask(__name__)
+app.url_map.strict_slashes = False
 # Development-only secret, needed by flash(). Must come from config in production.
 app.secret_key = "dev-only-secret-change-in-production"
 db = Database(DB_CONFIG)
